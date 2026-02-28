@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habano Heritage · Cuban soul</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        /* ===== LIVE ANIME WALLPAPER: flames + humidor vibe ===== */
+        .anime-blaze {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, #6b2e1e, #24180c 50%, #0f0804);
+            z-index: -3;
+        }
+        .anime-blaze::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" opacity="0.2"><path d="M120 150 Q160 100 200 150 T280 140 Q300 180 260 220 T200 250 T140 220 Q110 190 120 150" fill="%23ff7b24" stroke="%23d45d12" stroke-width="2"/><path d="M300 280 Q330 250 360 280 Q370 310 340 330 Q310 340 290 320 Q280 290 300 280" fill="%23f97316"/><rect x="50" y="300" width="120" height="40" rx="8" fill="%238b5a2b" /></svg>');
+            background-size: 300px 300px;
+            background-repeat: repeat;
+            mix-blend-mode: overlay;
+            animation: flameDrift 28s linear infinite;
+            opacity: 0.35;
+        }
+        .anime-blaze::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 80%, #ffb34730, transparent 50%);
+        }
+        @keyframes flameDrift {
+            0% { background-position: 0 0; }
+            100% { background-position: 400px 400px; }
+        }
+        .dark-veil {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 5, 2, 0.7);
+            z-index: -2;
+        }
+
+        body {
+            color: #f0e1ce;
+            background: transparent;
+            line-height: 1.5;
+        }
+
+        .wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.8rem 2rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* AGE MODAL 21+ */
+        #ageModal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.96);
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        .age-card {
+            background: #241f17;
+            border: 3px solid #f3a35c;
+            border-radius: 60px 16px 60px 16px;
+            padding: 3rem;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 30px 50px #9f5e2b40;
+        }
+        .age-card h2 { font-size: 3rem; color: #f7c27a; margin-bottom: 1rem; }
+        .age-btn {
+            background: #d97c2b;
+            border: none;
+            color: #121212;
+            font-weight: bold;
+            padding: 0.8rem 2.2rem;
+            margin: 0.5rem;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .age-btn:hover { background: #f5a145; transform: scale(1.05); }
+
+        /* header / logo */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #1f150ec0;
+            backdrop-filter: blur(12px);
+            padding: 1rem 2rem;
+            border-radius: 100px 20px 100px 20px;
+            border: 2px solid #bb7640;
+            margin-bottom: 2rem;
+        }
+        .logo h1 {
+            font-size: 2.5rem;
+            letter-spacing: 6px;
+            color: #fdd4a4;
+            text-shadow: 2px 2px 0 #a63f0e;
+        }
+        .logo span { color: #e6bf83; font-size: 1rem; }
+
+        .search-area {
+            display: flex;
+            gap: 0.5rem;
+            background: #2d241c;
+            border-radius: 60px;
+            padding: 0.3rem 0.3rem 0.3rem 1.5rem;
+            border: 1px solid #be762b;
+        }
+        .search-area input {
+            background: transparent;
+            border: none;
+            color: #f3dbbd;
+            font-size: 1rem;
+            outline: none;
+            width: 220px;
+        }
+        .search-area button {
+            background: #b7763a;
+            border: none;
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #0f0f0f;
+        }
+
+        /* NAV */
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            margin: 1.8rem 0 1.2rem;
+            border-bottom: 2px solid #a1642c;
+            padding-bottom: 0.8rem;
+        }
+        .nav a {
+            color: #fad6a8;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+        .nav a:hover { background: #4f3523; color: #ffc891; }
+
+        .section-title {
+            font-size: 2.3rem;
+            border-left: 10px solid #ea8d47;
+            padding-left: 1.5rem;
+            margin: 2.5rem 0 1.5rem;
+            color: #fcdba3;
+        }
+
+        /* product grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: #1e1711e6;
+            backdrop-filter: blur(6px);
+            border: 2px solid #8b643e;
+            border-radius: 40px 8px 40px 8px;
+            padding: 1.2rem 1rem 1rem;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { border-color: #dd9f5b; transform: translateY(-6px); }
+        .img-container {
+            width: 100%;
+            aspect-ratio: 1 / 1.3;
+            background: #392d21;
+            border-radius: 32px 4px 32px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 6px 8px #00000080);
+        }
+        .badge {
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .badge.avail { background: #1b6b3c; color: white; }
+        .badge.sold { background: #862020; color: white; }
+        .badge.bulk { background: #b3813e; }
+
+        .price { font-size: 1.6rem; font-weight: 800; color: #f1bd73; }
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+        .contact-icons i {
+            font-size: 1.8rem;
+            margin: 0 0.3rem;
+            color: #d6a468;
+            cursor: pointer;
+        }
+        .contact-icons i:hover { color: #f5c489; }
+
+        /* heritage stats */
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: #251e16b0;
+            padding: 1.8rem;
+            border-radius: 80px 20px;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .stat-item { font-size: 1.4rem; }
+        .stat-item i { color: #dd9630; margin-right: 0.8rem; }
+
+        /* reviews */
+        .review-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .review-card {
+            background: #221b14b0;
+            border: 1px solid #aa793b;
+            border-radius: 50px 12px 50px 12px;
+            padding: 1.5rem;
+            flex: 1 1 260px;
+            backdrop-filter: blur(3px);
+        }
+        .stars { color: #f5b342; font-size: 1.5rem; }
+
+        /* payment options */
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .payment-options label {
+            background: #332b22;
+            padding: 0.5rem 1.3rem;
+            border-radius: 60px;
+            border: 1px solid #c58f4a;
+        }
+
+        /* order form dual */
+        .order-form {
+            background: #1e1711dd;
+            padding: 2rem;
+            border-radius: 70px 12px 70px 12px;
+            border: 2px solid #c2823d;
+            max-width: 900px;
+        }
+        .form-row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+        .form-group { flex: 1 1 200px; }
+        input, textarea, select {
+            width: 100%;
+            background: #2c241c;
+            border: 1px solid #b87e41;
+            padding: 0.9rem 1.2rem;
+            border-radius: 50px;
+            color: #f2dbbf;
+        }
+        .dual-submit {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .dual-submit button {
+            flex: 1 1 200px;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 60px;
+            background: #a86d32;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            cursor: pointer;
+        }
+        .dual-submit button:last-child { background: #3d6236; color: white; }
+        .dual-submit button:hover { filter: brightness(1.2); }
+
+        /* location block */
+        .loc-block {
+            background: #1e1a14;
+            padding: 1.8rem;
+            border-radius: 80px 16px;
+            border: 2px solid #c49248;
+            display: inline-block;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        /* report problem */
+        .report-area {
+            background: #2b1f14;
+            border-radius: 80px 8px;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border: 1px solid #ce9248;
+        }
+
+        hr { border-color: #c1853d; margin: 2.5rem 0; }
+    </style>
+</head>
+<body>
+<div class="anime-blaze"></div>
+<div class="dark-veil"></div>
+
+<!-- AGE VERIFICATION 21+ MODAL -->
+<div id="ageModal">
+    <div class="age-card">
+        <h2>🔞 21+</h2>
+        <p><i class="fas fa-cigar"></i> Habano Heritage requires legal age.</p>
+        <button class="age-btn" id="enterBtn"><i class="fas fa-check"></i> I AM 21+</button>
+        <button class="age-btn" id="exitBtn"><i class="fas fa-times"></i> UNDER 21</button>
+    </div>
+</div>
+
+<div class="wrapper">
+    <!-- HEADER with name & contacts -->
+    <div class="header">
+        <div class="logo">
+            <h1>HABANO HERITAGE</h1>
+            <span><i class="fas fa-envelope"></i> habanoheritage@gmail.com | <i class="fab fa-whatsapp"></i> +1 (205) 723 8170</span>
+        </div>
+        <div class="search-area">
+            <input type="text" id="searchCigar" placeholder="Search cigar... (e.g. robusto)">
+            <button id="searchBtn"><i class="fas fa-search"></i> Check</button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <a href="#home"><i class="fas fa-home"></i> Home</a>
+        <a href="#products">Cigars</a>
+        <a href="#accessories">Accessories</a>
+        <a href="#about">About Us</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#order">Order</a>
+        <a href="#shipping">Shipping</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Visit</a>
+        <a href="#report"><i class="fas fa-exclamation-triangle"></i> Report</a>
+    </div>
+
+    <!-- HOME SECTION with stats -->
+    <section id="home">
+        <div style="background: #1f160fb0; border-radius: 100px 16px; padding: 2rem;">
+            <h2 style="font-size:3rem; color:#f3cf96;">Heritage & Trust <i class="fas fa-fire" style="color:#e3923a;"></i></h2>
+            <p style="font-size:1.4rem;">True enthusiast style · hand rolled in Cuba · aged perfection. <br>Welcome to Habano Heritage, your premier destination for authentic, hand-crafted cigars that honor centuries of tradition. We are dedicated to providing enthusiasts with a curated selection of premium cigars that embody the rich history and unmatched artistry of the Habano leaf.</p>
+            <div class="stats-row">
+                <span class="stat-item"><i class="fas fa-globe"></i> deliveries to 150+ countries</span>
+                <span class="stat-item"><i class="fas fa-users"></i> 10,000+ satisfied customers</span>
+                <span class="stat-item"><i class="fas fa-medal"></i> heritage since 1920</span>
+            </div>
+            <div class="loc-block">
+                <i class="fas fa-map-marker-alt fa-2x" style="color:#d6973f;"></i>
+                <strong>Gran Teatro de La Habana</strong><br>
+                Centro Habana, Havana, Cuba · ZIP 10200
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS (cigars) with image placeholder IMG= -->
+    <section id="products">
+        <h2 class="section-title">🔥 PREMIUM CIGARS · BULK DISCOUNT</h2>
+        <div class="product-grid" id="cigarList">
+            <!-- Product 1 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/cohiba behi52.jpeg" alt="cigar"></div>
+                <h3>Cohiba Behike 52 Cigar</h3>
+                <h5>box of 10 ($3,100)
+                <br>single ($410)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium to full <br>  length  -  119mm <br> ring  -  52 <br> vitola de galera  -  longuito no.4
+                <br> 
+            <br>The Cohiba Behike 52 Cigar has certainly worked up a reputation in Habanos – and a great one at that! It’s considered one of the most luxurious Cuban cigars by many. We’d expected nothing less than this from Cohiba, the world's best Cuban cigar brand. 
+            Hand-crafted at the iconic El Laguito factory, this smoke measures 119mm in length along with a 52-ring gauge. It features the highly sought-after Laguito No.4 vitola. It’s filled with the finest tobacco leaves – including the rare Medio Tiempo leaf. 
+            You can expect a medium-full flavour profile – featuring creamy coffee notes with a touch of earthiness. It’s full of rich, smooth aromas whilst remaining perfectly balanced—the perfect smoke for beginners and experienced aficionados. 
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$3,100</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 56 boxes ready</p>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/Hoyode MonterreyCoronationsATCigar.jpeg" alt="cigar"></div>
+                <h3>Hoyo de Monterrey Coronations AT Cigar</h3>
+                <h5>box of 10 ($310)
+                <br>single ($10)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium to full <br>  length  -  129mm <br> ring  -  42 <br> vitola de galera  - pepit corona
+                <br> 
+            <br>  Hoyo de Monterrey is synonymous with tradition and sophistication in Cuban cigars, representing Havana’s history and quality. Founded in the latter half of the 19th century, this brand embodies a craftsmanship philosophy emphasising delicate aromatic complexity without sacrificing intensity and depth.
+            Hoyo de Monterrey cigars are renowned for their perfect balance and refined approach to construction and flavour, making them a favoured choice among newcomers and seasoned connoisseurs.
+            Hoyo de Monterrey Coronations AT is a cigar that combines tradition and accessibility in a convenient format. It is ideal for a brief yet nuanced smoking experience. With an easy draw and rounded flavour, it offers a light aromatic profile characterised by delicate woody notes and subtle spicy hints, perfect for those seeking a moderately intense cigar.
+             It’s the ideal companion for pleasure, presented in an elegant aluminium tube. Pair it  with some cigar accessories to upgrade your smoking experience: 
+            <br>
+            Hoyo de Monterrey desktop humidor - Habanos Global Brand Series
+            <br>
+            Hoyo de Monterrey porcelai jar
+            <br>
+            Hoyo de Monterrey leather cigar case
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$310</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 63 boxes ready</p>
+            </div>
+            <!-- Product 3 sold out -->
+            <div class="product-card" data-name="Corona Extra">
+                <div class="img-container"><img src="habanoprojectimg/dipomatcigar.jpeg" alt="cigar"></div>
+                <h3>Diplomaticos Legendarios Cigar (Ex. Italia 2023)</h3>
+                <p>Origin:Cuba <br>Manufactured:   Handmade  <br>Flavour:  Medium-Full <br>Length:  178mm <br>Ring Gauge: 47 <br> Vitola de Galera:  Julieta No.2 <br>
+                <br>Released as part of the coveted Edición Regional series by Habanos S.A., the Diplomáticos Legendarios is an exceptional cigar crafted exclusively for the Italian market in 2023. True to its name, this release is steeped in legend — a refined expression of Cuban tradition destined to impress both the seasoned collector and the curious newcomer.
+                Measuring 178 mm in length with a 47 ring gauge, this grand vitola offers a generous smoking time, perfectly suited to slow, reflective enjoyment. Rolled Totalmente a Mano – Tripa Larga using leaves sourced from the renowned Vuelta Abajo region, it delivers a flavour profile that evolves beautifully throughout the smoke. Expect a harmonious balance of cedar, toasted almonds, and warm spice, all underpinned by that unmistakable Cuban earthiness.
+                The Legendarios stands out not only for its size and rarity, but also for its elegant presentation — available in numbered boxes of ten. As with all Ediciones Regionales, this is a limited production, created to highlight the unique identity of the market it serves, in this case Italy — a country with a deep appreciation for both quality and culture.</p>
+                <div><span class="badge sold">Sold out</span></div>
+                <div class="product-footer"><span class="price">$412.00</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Inquiry%20Corona%20Claro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Inquiry Corona Claro'"></i></div>
+                </div>
+                <p style="color:#d97c7c;">out of stock · awaiting harvest</p>
+            </div>
+            <!-- Product 4 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/TrinidadReyesCigar.jpeg" alt="cigar"></div>
+                <h3>Trinidad Reyes Cigar</h3>
+                <h5>box of 24 ($400)
+                <br>box of 12 ($210)
+             <br> box of 5 ($150)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium <br>  length  -  110mm <br> ring  -  40 <br> vitola de galera  -  Reyes
+                <br> 
+            <br>The Trinidad Reyes Cigar is a great Cuban cigar for the modern-day smoker - who is busy and short for time.
+            With the smaller size of 110mm by a 40-ring gauge - this smoke has a Reyes vitola. 
+            The Trinidad Cigar is known for its great construction and appearance and its tremendous flavours. It will make a great addition to your cigar humidor. 
+            Beautifully presented, they feature the Trinidad band, which compliments the rich chocolate colour of its wrapper -  all kept in an open-lid box. Ideal for gifting to someone special. 
+            Combine this smoke with some cigar accessories to create the perfect gift:
+            
+            Davidoff Office Humidor - Rosewood Palladium
+            
+            S.T Dupont Maxijet Cutter - Red and Black
+            
+            S.T Dupont Double Cigar Case - Brown
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$400</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 56 boxes ready</p>
+            </div>
+            <!-- Product 5 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/HUpmannMajesticCigar.jpeg" alt="cigar"></div>
+                <h3>H.Upmann Majestic Cigar</h3>
+                <h5>box of 25 ($320)
+                <br>single ($13)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -   light to Medium <br>  length  -  140mm <br> ring  -  52 <br> vitola de galera  -  Cremas
+                <br> 
+            <br>The H. Upmann Majestic Cigar is another flavourful smoke from H.Upmann Cigars.
+            Featuring a Cremas vitola - measuring 140mm by a 40-ring gauge. The filler and binder of this Cuban cigar are made up of the finest tobacco leaves - from the Vuelta Abajo region of Cuba. 
+            Providing a light-medium-bodied smoke - it delivers nutty, woody flavors with hints of leather and licorice. 
+            We stock a range of H. Upmann Cigars in shop: <br>
+            
+            <br>H. Upmann Magnum 50 Cigar
+            
+            <br>H. Upmann Half Corona Cigar
+            
+            <br>H. Upmann No. 2 Cigar
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$320</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 56 boxes ready</p>
+            </div>
+            <!-- Product 6 sold out -->
+            <div class="product-card" data-name="Corona Extra">
+                <div class="img-container"><img src="habanoprojectimg/dipomatcigar.jpeg" alt="cigar"></div>
+                <h3>Diplomaticos Legendarios Cigar (Ex. Italia 2023)</h3>
+                <p>Origin:Cuba <br>Manufactured:   Handmade  <br>Flavour:  Medium-Full <br>Length:  178mm <br>Ring Gauge: 47 <br> Vitola de Galera:  Julieta No.2 <br>
+                <br>Released as part of the coveted Edición Regional series by Habanos S.A., the Diplomáticos Legendarios is an exceptional cigar crafted exclusively for the Italian market in 2023. True to its name, this release is steeped in legend — a refined expression of Cuban tradition destined to impress both the seasoned collector and the curious newcomer.
+                Measuring 178 mm in length with a 47 ring gauge, this grand vitola offers a generous smoking time, perfectly suited to slow, reflective enjoyment. Rolled Totalmente a Mano – Tripa Larga using leaves sourced from the renowned Vuelta Abajo region, it delivers a flavour profile that evolves beautifully throughout the smoke. Expect a harmonious balance of cedar, toasted almonds, and warm spice, all underpinned by that unmistakable Cuban earthiness.
+                The Legendarios stands out not only for its size and rarity, but also for its elegant presentation — available in numbered boxes of ten. As with all Ediciones Regionales, this is a limited production, created to highlight the unique identity of the market it serves, in this case Italy — a country with a deep appreciation for both quality and culture.</p>
+                <div><span class="badge sold">Sold out</span></div>
+                <div class="product-footer"><span class="price">$412.00</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Inquiry%20Corona%20Claro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Inquiry Corona Claro'"></i></div>
+                </div>
+                <p style="color:#d97c7c;">out of stock · awaiting harvest</p>
+            </div> 
+            <!-- Product 7 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/RomeoyJulietaWideChurchillsCigar.jpeg" alt="cigar"></div>
+                <h3>Romeo y Julieta Wide Churchills Cigar</h3>
+                <h5>box of 25 ($700)
+                <br>box of 3 AT ($100)
+            <br> single (30)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium <br>  length  -  130mm <br> ring  -  55 <br> vitola de galera  -  montsco
+                <br> 
+            <br> The Romeo y Julieta Wide Churchills Cigar is the third cigar in the Romeo y Julieta line named after Winston Churchill, and it certainly lives up to its siblings' name.
+            The Montesco vitola is the brand's largest ring gauge of 55, balanced by its 130mm length.
+            It shares the same tobacco blend as the Romeo y Julieta Short Churchills Cigar and the Romeo y Julieta Petit Churchills Cigar - expect strong notes of leather, tannin and minerals, with an underlying sweetness that is typical of the brand.
+            One of our best sellers, the Wide Churchills, is the perfect everyday smoke.
+            See more of the Churchills line from Romeo y Julieta cigars:
+            
+            Romeo y Julieta Churchill Cigar 
+            
+            Montecristo Churchills Añejado Cigar 
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$700</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 46 boxes ready</p>
+            </div>
+            <!-- Product 8 sold out -->
+            <div class="product-card" data-name="Corona Extra">
+                <div class="img-container"><img src="habanoprojectimg/PorLarrañagaPetitCoronasCigar.jpeg" alt="cigar"></div>
+                <h3>Por Larrañaga Petit Coronas Cigar</h3>
+                <p>Origin:Cuba <br>Manufactured:   Handmade  <br>Flavour:   light - Medium <br>Length:  178mm <br>Ring Gauge: 42 <br> Vitola de Galera:  Marevas <br>
+                <br>The Por Larrañaga Petit Coronas Cigar is a great smoke for aficionados who prefer lighter smokes.
+                This Cuban cigar features a Marevas vitola - measuring 129mm by a 42 ring gauge.
+                The long filler smoke provides light-medium smoke, as you would expect from Por Larranaga Cigars. Expect woody and nutty flavours. 
+                This box of 50 cigars is perfect for a special occasion at a wedding or party.
+                Take your smoking experience to the next level with some cigar accessories:
+                
+                MaxiJet S.T Dupont Cigar Cutter- Chrome Grid
+                
+                MaxiJet S.T. Dupont Cigar Cutter- Black As Night
+                
+                Habanos Individual Ashtray</p>
+                <div><span class="badge sold">Sold out</span></div>
+                <div class="product-footer"><span class="price">$512.00</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Inquiry%20Corona%20Claro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Inquiry Corona Claro'"></i></div>
+                </div>
+                <p style="color:#d97c7c;">out of stock · awaiting harvest</p>
+            </div>
+            <!-- Product 9 bulk -->
+             
+            <div class="product-card" data-name="Torpedo Box">
+                <div class="img-container"><img src="habanoprojectimg/PartagasSerieDNo.5Cigar.jpeg" alt="cigar"></div>
+                <h3>Partagas Serie D No. 5 Cigar(box 25)</h3>
+                <h5>box of 25 ($520) <br> box of 10 ($230) <br> back of 3AT ($90)</h5>
+                <p>Origin: Cuban <br>Manufactured:Hand made
+
+                    Flavour: Full <br>Length: 110mm <br>Vitola de galera: D No.5 <br>Ring:50 <br>
+                <br> The Partagas Serie D No.5 was first introduced as a Habanos limited edition in 2008. Partagas have since made it a member of regular production.
+                This Cuban cigar sports a Robusto vitola and is recognised as the smaller sibling to the Partagas Serie D No.4.
+                Very typical of the Partagas brand, this smoke has deep, earthy notes complemented by the spicier tones you'll find within this tobacco blend. 
+                
+                
+                Shop more of <br>
+                
+                Partagas 8-9-8 Cigar <br>
+                 Partagas Serie P No.2 <br>
+                 Partagas Serie No.1</p> <br>
+                <div><span class="badge avail">8 left</span> <span class="badge bulk">BULK</span></div>
+                <div class="product-footer"><span class="price">$550</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Torpedo%20Box')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Torpedo Box'"></i></div>
+                </div>
+            </div>
+            <!-- Product 10 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/MontecristoEdmundoReservaCosecha2018Cigar.jpeg" alt="cigar"></div>
+                <h3>Montecristo Edmundo Reserva Cosecha 2018 Cigar</h3>
+                <h5>box of 20 ($4,100)
+                <br>single ($250)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium to full <br>  length  -  135mm <br> ring  -  52 <br> vitola de galera  -  Edmundo
+                <br> 
+            <br>Montecristo Edmundo Reserva Cosecha 2018 cigar has finally arrived after much anticipation. As with all Reserva and Grand Reserva cigars, the Edmundo Reserva represents the pinnacle of Cuban cigar craftsmanship. Released by Habanos S.A. in early 2024, this limited edition cigar is a testament to the legacy and prestige of the Montecristo brand, offering aficionados a unique opportunity to experience a piece of tobacco history.
+            Mirroring the classic dimensions of the beloved Montecristo Edmundo, this Reserva edition maintains the ideal size that has captivated smokers worldwide, offering a perfect balance of volume and comfort.
+            With only 5000 numbered boxes produced, the Montecristo Edmundo Reserva Cosecha 2018 stands as a rare gem within the world of Cuban cigars. Each box is a collector's dream, a tangible piece of Montecristo's storied legacy, destined to be cherished and savoured by the lucky few who acquire it.
+            The Reserva Cosecha 2018 is crafted from the finest tobacco leaves, hand-selected from the 2018 harvest. These leaves, aged to perfection, combine to create a smoking experience that is both complex and harmonious. Aficionados can expect a rich tapestry of flavours, with notes of leather, coffee, and a subtle sweetness that is characteristic of the Montecristo brand. The medium to full-bodied profile is impeccably balanced, providing depth without overpowering, making every puff a journey of discovery.
+            Reflecting the exclusivity and luxury of the cigar itself, the packaging of the Montecristo Edmundo Reserva Cosecha 2018 is both elegant and sophisticated. Each numbered box is a beauty to behold, in typical Habanos Reserva style.
+            Shop more exclusive cigars on our Cuban cigar shop:
+            
+             <br>Partagas Serie E No. 2 Gran Reserva
+            
+             <br>Hoyo de Monterrey Double Coronas Gran Reserva
+            
+             <br>Bolivar Belicosos Finos Reserva
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$4,100</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 36 boxes ready</p>
+            </div>
+            
+             <!-- Product 11 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/PunchPunchCigar.jpeg" alt="cigar"></div>
+                <h3>Punch Punch Cigar</h3>
+                <h5>box of 50 ($1,050)
+                <br>box of 25 ($600)
+            <br>box of 10 AT ($250)
+        <br> single ($30)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium <br>  length  -  143mm <br> ring  -  46 <br> vitola de galera  -  coronas Gordas
+                <br> 
+            <br>The Punch Punch Cigar is a great addition to the Punch Cigars family. 
+            It features a Coronas Gordas vitola - measuring 143mm by a 46 ring gauge. It's a widely popular Cuban cigar format among aficionados 
+            Full of finer flavours such as coffee, cedar and leather - it proves to be a delicious smoke that will only get better with a little ageing. 
+            Shop more smokes that share this great vitola  :
+            
+             <br>Partagas Coronas Gordas Anejados Cigar
+            
+             <br>H. Upmann Magnum 46 Cigar
+            
+             <br>Hoyo de Monterrey Epicure No.1 Cigar
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$1,050</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 66 boxes ready</p>
+            </div>
+            <!-- Product 12 -->
+            <div class="product-card" data-name="Robusto Maduro">
+                <div class="img-container"><img src="habanoprojectimg/Quai d'OrsaySenadoresEdicionLimitada2019Cigar.jpeg" alt="cigar"></div>
+                <h3>Quai d'Orsay Senadores Edicion Limitada 2019 Cigar</h3>
+                <h5>box of 25 ($2100)
+                <br>single ($250)</h5>
+                <p>Origin  -  Cuba <br> Manufactured  - Hand Made <br> favour  -  Medium <br>  length  -  157mm <br> ring  -  48 <br> vitola de galera  -  Gran corona
+                <br> 
+            <br>The Quai d'Orsay Senadores Edicion Limitada 2019 Cigar is the first-ever Limited Edition release to come from the brand.
+            As Quai d'Orsay becomes increasingly popular day by day, Habanos S.A. surprised everyone when announced that the brand will produce one of 2019's Edicion Limitadas. Packed with plenty of interesting yet well-balanced flavours, Senadores comes in a Gran Corona size that measures 157 mm long by a ring gauge of 48, comprising a long and generous cigar.
+            Twenty-five Cuban Cigars are beautifully placed inside a golden brown lacquered box, all of which are aged for longer than a regular Habano.
+            Discover more from our extensive selection of Cigars below:
+            
+             <br>Cohiba Behike 52 Cigar
+            
+             <br>Romeo y Julieta Short Churchills Cigar
+            
+             <br>Cuaba Exclusivos Cigar
+             </p>
+                <div><span class="badge avail">In stock</span> <span class="badge bulk">bulk -12%</span></div>
+                <div class="product-footer"><span class="price">$2100</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Robusto%20Maduro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Robusto Maduro'"></i></div>
+                </div>
+                <p><i class="fas fa-check-circle" style="color:#4bb86b;"></i> 40 boxes ready</p>
+            </div>
+             <!-- Product 13 sold out -->
+            <div class="product-card" data-name="Corona Extra">
+                <div class="img-container"><img src="habanoprojectimg/Quaid'OrsayBaalbeckCigar(Ex Libano2018).jpeg" alt="cigar"></div>
+                <h3>Quai d'Orsay Baalbeck Cigar (Ex Libano 2018)</h3>
+                <p>Origin:Cuba <br>Manufactured:   Handmade  <br>Flavour:  light <br>Length:  140mm <br>Ring Gauge: 54 <br> Vitola de Galera:  Duke <br>
+                <br>The Quai d'Orsay Baalbeck Cuban cigar is a Regional Edition produced for the Lebanese market in 2018.  The Duke vitola measures 5½ inches by 54 ring gauge and will smoke for over an hour.
+                 As expected from Quai d'Orsay cigars, the Baalbeck produces a lovely light-bodied smoke with plenty of gentle cream and vanilla notes.  Only 2,400 boxes holding 50 cigars were produced, making it a rare treat for aficionados.
+                Fans of light-bodied smokes, or large vitolas like the Duke, will enjoy some of our other cigars:
+                
+                <br>Partagas Serie E No. 2 Gran Reserva
+                
+                <br>Bolivar Soberanos Limited Edition 2018
+                
+                <br>Saint Luis Rey Herfing Ex Medio Oriente</p>
+                <div><span class="badge sold">Sold out</span></div>
+                <div class="product-footer"><span class="price">$4,400.00</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Inquiry%20Corona%20Claro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Inquiry Corona Claro'"></i></div>
+                </div>
+                <p style="color:#d97c7c;">out of stock · awaiting harvest</p>
+            </div>
+            <!-- Product 14 --> 
+            <div class="product-card" data-name="Torpedo Box">
+                <div class="img-container"><img src="habanoprojectimg/PartagasSerieDNo.5Cigar.jpeg" alt="cigar"></div>
+                <h3>Partagas Serie D No. 5 Cigar(box 25)</h3>
+                <h5>box of 25 ($520) <br> box of 10 ($230) <br> back of 3AT ($90)</h5>
+                <p>Origin: Cuban <br>Manufactured:Hand made
+
+                    Flavour: Full <br>Length: 110mm <br>Vitola de galera: D No.5 <br>Ring:50 <br>
+                <br> The Partagas Serie D No.5 was first introduced as a Habanos limited edition in 2008. Partagas have since made it a member of regular production.
+                This Cuban cigar sports a Robusto vitola and is recognised as the smaller sibling to the Partagas Serie D No.4.
+                Very typical of the Partagas brand, this smoke has deep, earthy notes complemented by the spicier tones you'll find within this tobacco blend. 
+                
+                
+                Shop more of <br>
+                
+                Partagas 8-9-8 Cigar <br>
+                 Partagas Serie P No.2 <br>
+                 Partagas Serie No.1</p> <br>
+                <div><span class="badge avail">8 left</span> <span class="badge bulk">BULK</span></div>
+                <div class="product-footer"><span class="price">$550</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Torpedo%20Box')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Torpedo Box'"></i></div>
+                </div>
+            </div>
+            <!-- Product 15 sold out -->
+            <div class="product-card" data-name="Corona Extra">
+                <div class="img-container"><img src="habanoprojectimg/dipomatcigar.jpeg" alt="cigar"></div>
+                <h3>Diplomaticos Legendarios Cigar (Ex. Italia 2023)</h3>
+                <p>Origin:Cuba <br>Manufactured:   Handmade  <br>Flavour:  Medium-Full <br>Length:  178mm <br>Ring Gauge: 47 <br> Vitola de Galera:  Julieta No.2 <br>
+                <br>Released as part of the coveted Edición Regional series by Habanos S.A., the Diplomáticos Legendarios is an exceptional cigar crafted exclusively for the Italian market in 2023. True to its name, this release is steeped in legend — a refined expression of Cuban tradition destined to impress both the seasoned collector and the curious newcomer.
+                Measuring 178 mm in length with a 47 ring gauge, this grand vitola offers a generous smoking time, perfectly suited to slow, reflective enjoyment. Rolled Totalmente a Mano – Tripa Larga using leaves sourced from the renowned Vuelta Abajo region, it delivers a flavour profile that evolves beautifully throughout the smoke. Expect a harmonious balance of cedar, toasted almonds, and warm spice, all underpinned by that unmistakable Cuban earthiness.
+                The Legendarios stands out not only for its size and rarity, but also for its elegant presentation — available in numbered boxes of ten. As with all Ediciones Regionales, this is a limited production, created to highlight the unique identity of the market it serves, in this case Italy — a country with a deep appreciation for both quality and culture.</p>
+                <div><span class="badge sold">Sold out</span></div>
+                <div class="product-footer"><span class="price">$412.00</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Inquiry%20Corona%20Claro')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Inquiry Corona Claro'"></i></div>
+                </div>
+                <p style="color:#d97c7c;">out of stock · awaiting harvest</p>
+            </div>
+            <!-- Product 16 -->
+            <div class="product-card" data-name="Churchill">
+                <div class="img-container"><img src="habanoprojectimg/MontecristoOpenMasterCigar.jpeg" alt="cigar"></div>
+                <h3>Montecristo Open Master Cigar</h3> <br>
+                <p>Origin: Cuban <br>Manufactured: Hand made <br>Flavour: Medium to full
+                    
+                    Length:124mm <br>Vitola de galera: Robustos <br>Ring: 50 <br>
+                <br>The Montecristo Open Master Cigar – as part of the Open Series from Montecristo. The series was created for a new generation of smokers, which Montecristo cigars wanted to accommodate.
+This cigar features the Robustos vitola – a size loved by many aficionados. It measures 124mm by a 50-ring gauge.
+The tobacco blend within these Cuban Cigars is lighter in flavour – for the more casual smoker. The Montecristo Open Master Cigar is complex and flavoursome without overpowering – making it ideal for smoking after a round of golf.</p>
+                <div><span class="badge avail">In stock</span></div>
+                <div class="product-footer"><span class="price">$550.00</span>
+                    <div class="contact-icons"><i class="fab fa-whatsapp" onclick="window.open('https://wa.me/12057238170?text=Order%20Churchill%20Gran')"></i><i class="far fa-envelope" onclick="location.href='mailto:habanoheritage@gmail.com?subject=Order Churchill'"></i></div>
+                </div>
+            </div>
+        </div>
+        <p style="margin: 1rem 0"><i class="fas fa-gift"></i> Bulk orders: 5+ boxes 12% off · 15+ boxes 20% off · mix & match</p>
+    </section>
+
+    <!-- ACCESSORIES -->
+    <section id="accessories">
+        <h2 class="section-title">⛓️ CIGAR ACCESSORIES</h2>
+        <div class="product-grid">
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/MontecristoDoubleEdmundotravelHumidor.jpeg"></div><h3>Montecristo Double Edmundo Travel Humidor</h3><p class="price">$800.99</p></div>
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/DavidoffWinstonChurchill HumidorTheArtist.jpeg"></div><h3>Davidoff Winston Churchill Humidor – The Artist</h3><p class="price">$1,900.00</p></div>
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/DavidoffTravelHumidor2024.jpeg"></div><h3>Davidoff Travel Humidor 2024</h3><p class="price">$300.50</p></div>
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/ColibriQuasarHumidor.jpeg"></div><h3>Colibri Quasar Humidor</h3><p class="price">$350.00</p></div>
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/Xikar50-80ctTravelHumidor.jpeg"></div><h3>Xikar 50-80ct Travel Humidor</h3><p class="price">$129.00</p></div>
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/DavidoffUrbanArchitectureHumidor.jpeg"></div><h3>Davidoff Urban Architecture Humidor</h3><p class="price">$10,000.00</p></div>
+            <div class="product-card"><div class="img-container"><img src="habanoprojectimg/S.T.DupontLigne1Lighter.jpeg"></div><h3>S.T. Dupont Ligne 1 Lighter</h3><p class="price">$800.00</p></div>
+        </div>
+    </section>
+
+    <!-- ABOUT US (matching habano heritage) -->
+    <section id="about">
+        <h2 class="section-title">📜 ABOUT HABANO HERITAGE</h2>
+        <div style="background:#241d15e0; padding:2rem; border-radius: 80px 12px;">
+            <p>Founded by third-generation torcedores, Habano Heritage brings the soul of Cuba to connoisseurs worldwide. Our tobacco is cultivated in Pinar del Río, aged in the tradition of the island, and shipped from our historic house at Gran Teatro de La Habana. We personally curate each batch to deliver an authentic, medium-to-full experience. Heritage isn't just a name — it's the promise of every leaf. <br>
+                <br>
+               <br> <h3>Our Commitment to Authenticity </h3>  
+               <br> 
+​At Habano Heritage, we don't just sell cigars; we preserve a legacy. <br>
+
+<h5>​Expert Craftsmanship :</h5> Every cigar in our collection is selected for its superior construction, often "Totalmente a Mano" (Totally Handmade) by master torcedores. <br>
+
+<h5>​Quality Assurance :</h5> We follow rigorous standards to ensure every box arrives in perfect condition. Our unique shipping process includes vacuum-sealing and Boveda humidity packs to maintain optimal freshness from our humidor to yours. <br>
+ <h5> ​The Habano Profile :</h5> We specialize in cigars that feature authentic Cuban-seed tobacco, known for delivering complex notes of coffee, cedar, leather, and pepper. <br>
+<br>
+<h4>Why Choose Us? <br>
+    <br>
+
+    ​Whether you are a seasoned aficionado looking for a bold, full-bodied smoke or a newcomer seeking a refined, medium-bodied experience, we provide the expertise to guide your palate. Our mission is to foster a community where the heritage of the Habano is celebrated, shared, and savored—one slow, deliberate puff at a time.
+    ​Experience the legacy. Savor the tradition.</h4>
+            </p>
+        </div>
+    </section>
+
+    <!-- 5 STAR GOOGLE REVIEWS -->
+    <section id="reviews">
+        <h2 class="section-title">⭐ CUSTOMER REVIEWS · SATISFACTION</h2>
+        <div class="review-grid">
+            <div class="review-card"><div class="stars">★★★★★</div><p>"Legit Cuban quality, fast shipping to Paris." – Antoine D.</p></div>
+            <div class="review-card"><div class="stars">★★★★★</div><p>"Best robusto I've ever smoked. 10/10." – Marcus L.</p></div>
+            <div class="review-card"><div class="stars">★★★★★</div><p>"I'm a member for life. Humidor recommendation was perfect." – Yuki T.</p></div>
+        </div>
+    </section>
+
+    <!-- ORDER FORM + DUAL OPTION + PAYMENT METHODS -->
+    <section id="order">
+        <h2 class="section-title">📋 PLACE AN ORDER</h2>
+        <div class="order-form">
+            <p><i class="fas fa-credit-card"></i> Choose payment: <strong>PayPal F&F, Zelle, Cash App, Chime, Apple Pay, BTC, Bank transfer</strong></p>
+            <div class="payment-options">
+                <label><input type="radio" name="pay" value="PayPal" checked> PayPal F&F</label>
+                <label><input type="radio" name="pay" value="Zelle"> Zelle</label>
+                <label><input type="radio" name="pay" value="CashApp"> Cash App</label>
+                <label><input type="radio" name="pay" value="Chime"> Chime</label>
+                <label><input type="radio" name="pay" value="ApplePay"> Apple Pay</label>
+                <label><input type="radio" name="pay" value="BTC"> BTC</label>
+                <label><input type="radio" name="pay" value="Bank"> Bank transfer</label>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><input type="text" placeholder="Full name" id="fullName"></div>
+                <div class="form-group"><input type="text" placeholder="Product name / code" id="productItem"></div>
+            </div>
+            <div class="form-row">
+                <div class="form-group"><input type="number" placeholder="Quantity"></div>
+                <div class="form-group"><input type="text" placeholder="WhatsApp (optional)"></div>
+            </div>
+            <textarea rows="2" placeholder="Shipping address / notes ..."></textarea>
+            <div class="dual-submit">
+                <button id="orderWAbtn"><i class="fab fa-whatsapp"></i> Order via WhatsApp</button>
+                <button id="orderEmailbtn"><i class="far fa-envelope"></i> Order via Email</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHIPPING & REFUND -->
+    <section id="shipping">
+        <h2 class="section-title">🚚 SHIPPING & REFUND POLICY</h2>
+        <div class="footer-grid">
+            <div class="review-card"><i class="fas fa-ship"></i> <strong>Shipping:</strong> Express courier (DHL/FedEx) to 150+ nations. Free over $300. Postal service (Correos de Cuba),USPS. Tracking provided.</div>
+            <div class="review-card"><i class="fas fa-undo-alt"></i> <strong>Refund:</strong> In the event that cigars are damaged or lost, a full refund or replacement will be issued within 7 days of delivery, provided that valid photo or video evidence of the damage is submitted..</div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2 class="section-title">❓ FREQUENTLY ASKED QUESTIONS</h2>
+        <div style="display:grid; gap:1.5rem;">
+            <div><span class="badge bulk">Q:</span> Are your cigars authentic Cuban? <br> <span class="badge avail">A:</span> Yes, sourced directly from Havana families.</div>
+            <div><span class="badge bulk">Q:</span> How to get bulk discount? <br> <span class="badge avail">A:</span> Mention bulk in WhatsApp/email, we apply automatically.</div>
+            <div><span class="badge bulk">Q:</span> Do you ship internationiolly? <br> <span class="badge avail">A:</span> We ship to over 150+ countries – check via form.</div>
+        </div>
+    </section>
+
+    <!-- CONTACT / VISIT / PHYSICAL LOCATION -->
+    <section id="contact">
+        <h2 class="section-title">📍 VISIT US / CONTACT</h2>
+        <div class="loc-block" style="font-size:1.4rem;">
+            <i class="fas fa-map-pin"></i> Gran Teatro de La Habana, Centro Habana, Havana, Cuba · ZIP 10200<br>
+            <i class="fab fa-whatsapp"></i> +1 (205) 723 8170 · <i class="far fa-envelope"></i> habanoheritage@gmail.com
+        </div>
+    </section>
+
+    <!-- REPORT A PROBLEM SECTION -->
+    <section id="report">
+        <h2 class="section-title">⚠️ REPORT A PROBLEM</h2>
+        <div class="report-area">
+            <i class="fas fa-exclamation-circle fa-2x" style="color:#e6793b;"></i>
+            <span style="flex:1;">If you encounter any issue with your order , please WhatsApp or email us directly. We respond within 24-48 hours.</span>
+            <button onclick="window.open('https://wa.me/12057238170?text=I%20have%20an%20issue%20with%20my%20order%20/%20website')" style="background:#a15f2b; border:none; border-radius:60px; padding:0.7rem 2rem; color:white;"><i class="fab fa-whatsapp"></i> Report via WhatsApp</button>
+        </div>
+    </section>
+
+    <hr>
+    <div style="text-align:center; padding:2rem 0;">🔥@HABANO HERITAGE — ALL RIGHT RESEVED·@2009  🔥</div>
+</div>
+
+<script>
+    (function() {
+        // age verification
+        const modal = document.getElementById('ageModal');
+        document.getElementById('enterBtn').addEventListener('click', ()=> modal.style.display = 'none');
+        document.getElementById('exitBtn').addEventListener('click', ()=> window.location.href = 'https://www.google.com');
+
+        // search availability
+        const searchBtn = document.getElementById('searchBtn');
+        const searchInput = document.getElementById('searchCigar');
+        const cards = document.querySelectorAll('.product-card[data-name]');
+        searchBtn.addEventListener('click', function() {
+            const query = searchInput.value.trim().toLowerCase();
+            if(!query) { alert('Enter cigar name'); return; }
+            let found = false;
+            cards.forEach(c => {
+                const name = c.getAttribute('data-name').toLowerCase();
+                if(name.includes(query)) {
+                    const avail = c.querySelector('.badge.avail') ? 'AVAILABLE' : 'SOLD OUT or low stock';
+                    alert(`✅ ${c.getAttribute('data-name')} : ${avail}`);
+                    found = true;
+                }
+            });
+            if(!found) alert('❌ No cigar with that name.');
+        });
+
+        // dual order functional
+        document.getElementById('orderWAbtn').addEventListener('click', function() {
+            let name = document.getElementById('fullName')?.value || 'customer';
+            let prod = document.getElementById('productItem')?.value || 'cigar order';
+            window.open(`https://wa.me/12057238170?text=New%20order%20from%20${encodeURIComponent(name)}%20-%20${encodeURIComponent(prod)}`);
+        });
+        document.getElementById('orderEmailbtn').addEventListener('click', function() {
+            let name = document.getElementById('fullName')?.value || '';
+            let prod = document.getElementById('productItem')?.value || '';
+            window.location.href = `mailto:habanoheritage@gmail.com?subject=Order inquiry ${prod}&body=Name: ${name}%0D%0AProduct: ${prod}%0D%0APayment method chosen separately%0D%0APlease send invoice.`;
+        });
+
+        // smooth nav
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').substring(1);
+                document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+            });
+        });
+    })();
+</script>
+
+<!-- all images have Img= placeholder for easy replacement -->
+</body>
+</html>
